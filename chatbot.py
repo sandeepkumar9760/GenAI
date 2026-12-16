@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()  # Load environment variables from .env file
 
-model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
+model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", max_output_tokens=300, temperature=0.5)
 llm = model
 chat_history =[
     SystemMessage(content="You are a helpful assistant."),
