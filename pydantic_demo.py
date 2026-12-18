@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ValidationError , EmailStr
 from typing import Optional
 class Student(BaseModel):
     name: str
@@ -6,8 +6,8 @@ class Student(BaseModel):
     grade: str
     Address : str ="India"
     caste : Optional[str]=None
-
-new_student = {'name':'sandeep kumar' , 'age':23,'grade':'A'}
+    email : EmailStr 
+new_student = {'name':'sandeep kumar' , 'age':23,'grade':'A', 'email': 'sandeep.kumar@gmail.com' }
 
 student = Student(**new_student)
 
