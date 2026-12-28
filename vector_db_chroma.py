@@ -48,3 +48,15 @@ result = vector_store.similarity_search(
 
 print(result)
 
+
+updated_doc1 = Document(
+    page_content="Virat Kohli is the former captain of RCB and he is very discipline towards his goals and habits.",
+    metadata={"ipl_team": "Royal Challengers Bengaluru"}
+)
+
+
+
+vector_store.update_document(document_id='b2c3334d-a402-4371-9eb4-5e3e4243f173', document=updated_doc1)
+
+print(vector_store.get(include=['embeddings' , 'documents' , 'metadatas']))
+
